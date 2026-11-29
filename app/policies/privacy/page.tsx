@@ -19,7 +19,7 @@ const STORAGE = [
   { name: 'craftoo:last-order, flowerQuestClaim', kind: 'Session storage', purpose: 'Shows your order confirmation after checkout, and keeps a game reward ready to claim after you sign in.', lasts: 'Until you close the tab', type: 'Essential' },
   { name: 'craftoo-cookie-consent-v2', kind: 'Browser storage', purpose: 'Remembers your cookie choice.', lasts: 'Until you clear it', type: 'Essential' },
   { name: 'Vercel Analytics', kind: 'No cookies', purpose: 'Counts page visits anonymously so we can improve the store. It doesn’t identify you or follow you to other sites.', lasts: '—', type: 'Optional' },
-  { name: 'Google Analytics (via Google Tag Manager)', kind: 'Analytics cookies', purpose: 'Measures visits and interactions to help us understand how the store is used.', lasts: 'Varies by Google Analytics settings', type: 'Optional' },
+  { name: 'Google Analytics (via Google Tag Manager)', kind: 'Analytics cookies', purpose: 'The GTM script loads on pages. Analytics storage is denied unless you accept analytics.', lasts: 'Varies by Google Analytics settings', type: 'Optional' },
 ]
 
 export default async function PrivacyPolicy() {
@@ -93,7 +93,8 @@ export default async function PrivacyPolicy() {
             <div className="space-y-4">
               <p>
                 We use a small number of cookies and browser storage items. Most are essential: the site can’t keep you signed in, keep your cart or run
-                Flower Quest without them. Analytics is optional and is switched on only if you choose “Accept all”.
+                Flower Quest without them. The Google Tag Manager script loads on pages so Google can verify the tag. Google Analytics storage is denied
+                by default and is enabled only if you choose “Accept all”.
                 Google Analytics may use analytics cookies; their duration depends on its settings.
               </p>
               <div className="overflow-x-auto border border-[#e9e1ed] bg-white">

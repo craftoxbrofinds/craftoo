@@ -7,6 +7,22 @@ export type CookieChoice = 'all' | 'essential'
 
 // Re-prompt existing visitors because Google Analytics adds optional tracking.
 export const COOKIE_CONSENT_KEY = 'craftoo-cookie-consent-v2'
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
+export function updateGoogleAnalyticsConsent(choice: CookieChoice): void {
+  window.gtag?.('consent', 'update', {
+    analytics_storage: choice === 'all' ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  })
+}
+
 const CHANGE_EVENT = 'craftoo:cookie-consent-change'
 const OPEN_EVENT = 'craftoo:open-cookie-settings'
 

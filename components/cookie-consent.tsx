@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { Cookie } from 'lucide-react'
 import {
@@ -11,14 +10,13 @@ import {
   onCookieChoiceChange,
   onOpenCookieSettings,
   setCookieChoice,
+  updateGoogleAnalyticsConsent,
   type CookieChoice,
 } from '@/lib/cookie-consent'
 
-const GTM_ID = 'GTM-K3GKFDVS'
-
 /**
- * Asks each visitor once whether to allow optional analytics, and loads analytics only after
- * "Accept all". Essential storage is always used and explained in the banner.
+ * Asks each visitor once whether to allow optional analytics. GTM loads globally with analytics
+ * storage denied by default; Vercel Analytics runs only after "Accept all".
  * "Cookie settings" in the footer reopens it.
  */
 export function CookieConsent() {
@@ -30,6 +28,7 @@ export function CookieConsent() {
     const saved = getCookieChoice()
     setChoice(saved)
     setOpen(saved === null)
+    if (saved) updateGoogleAnalyticsConsent(saved)
     const offChange = onCookieChoiceChange(next => setChoice(next))
     const offOpen = onOpenCookieSettings(() => setOpen(true))
     return () => { offChange(); offOpen() }
@@ -37,6 +36,7 @@ export function CookieConsent() {
 
   const choose = (next: CookieChoice) => {
     setCookieChoice(next)
+    updateGoogleAnalyticsConsent(next)
     setOpen(false)
   }
 
@@ -46,16 +46,7 @@ export function CookieConsent() {
   return (
     <>
       {choice === 'all' && !isAdmin && (
-        <>
-          <Analytics />
-          <Script id="google-tag-manager" strategy="afterInteractive">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-          </Script>
-        </>
+        <Analytics />
       )}
 
       {open && !isAdmin && (
