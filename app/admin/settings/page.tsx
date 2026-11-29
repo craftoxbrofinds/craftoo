@@ -173,8 +173,22 @@ export default function SettingsPage() {
           if (row.key === 'brand') setBrand({ ...SETTING_DEFAULTS.brand, ...val })
           if (row.key === 'contact') setContact({ ...SETTING_DEFAULTS.contact, ...val })
           if (row.key === 'social') setSocial({ ...SETTING_DEFAULTS.social, ...val })
-          if (row.key === 'announcement') setAnnouncement({ ...SETTING_DEFAULTS.announcement, ...val })
-          if (row.key === 'seo') setSeo({ ...SETTING_DEFAULTS.seo, ...val })
+          if (row.key === 'announcement') {
+            const settings = { ...SETTING_DEFAULTS.announcement, ...val }
+            setAnnouncement({
+              ...settings,
+              messages: settings.messages.filter(message => !/free[\s-]+shipping/i.test(message)),
+            })
+          }
+          if (row.key === 'seo') {
+            const settings = { ...SETTING_DEFAULTS.seo, ...val }
+            setSeo({
+              ...settings,
+              description: /free[\s-]+shipping/i.test(settings.description)
+                ? 'Handcrafted gifts and easy returns.'
+                : settings.description,
+            })
+          }
           if (row.key === 'orders') setOrders({ ...SETTING_DEFAULTS.orders, ...val })
         }
       }
