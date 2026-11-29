@@ -1,11 +1,12 @@
 /**
  * The visitor's cookie choice. Essential storage (sign-in, cart, game play limit) is always used
- * because the site doesn't work without it; "all" also turns on anonymous page-view analytics.
+ * because the site doesn't work without it; "all" also enables optional analytics.
  * The choice is kept in this browser only.
  */
 export type CookieChoice = 'all' | 'essential'
 
-export const COOKIE_CONSENT_KEY = 'craftoo-cookie-consent'
+// Re-prompt existing visitors because Google Analytics adds optional tracking.
+export const COOKIE_CONSENT_KEY = 'craftoo-cookie-consent-v2'
 const CHANGE_EVENT = 'craftoo:cookie-consent-change'
 const OPEN_EVENT = 'craftoo:open-cookie-settings'
 

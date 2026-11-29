@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { Cookie } from 'lucide-react'
 import {
@@ -13,9 +14,11 @@ import {
   type CookieChoice,
 } from '@/lib/cookie-consent'
 
+const GTM_ID = 'GTM-K3GKFDVS'
+
 /**
- * Asks each visitor once whether to allow optional analytics, and loads Vercel Analytics only
- * after "Accept all". Essential storage is always used and explained in the banner.
+ * Asks each visitor once whether to allow optional analytics, and loads analytics only after
+ * "Accept all". Essential storage is always used and explained in the banner.
  * "Cookie settings" in the footer reopens it.
  */
 export function CookieConsent() {
@@ -42,7 +45,18 @@ export function CookieConsent() {
 
   return (
     <>
-      {choice === 'all' && !isAdmin && <Analytics />}
+      {choice === 'all' && !isAdmin && (
+        <>
+          <Analytics />
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        </>
+      )}
 
       {open && !isAdmin && (
         <div
@@ -61,8 +75,8 @@ export function CookieConsent() {
               </p>
               <p className="mt-1 text-xs leading-5 text-[#7d7484]">
                 We use essential cookies and browser storage to keep you signed in, remember your cart and gift extras,
-                and limit daily Flower Quest plays. With your OK we also count page visits anonymously to improve the
-                store. We don’t use advertising or tracking cookies.{' '}
+                and limit daily Flower Quest plays. With your OK, Vercel Analytics and Google Analytics (through Google
+                Tag Manager) help us measure store visits. Google Analytics may use analytics cookies.{' '}
                 <Link href="/policies/privacy#cookies" className="text-[#7565a5] underline underline-offset-2">Learn more</Link>
               </p>
               {choice && (

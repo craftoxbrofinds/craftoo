@@ -17,8 +17,9 @@ const STORAGE = [
   { name: 'flower_quest_guest', kind: 'Cookie', purpose: 'Counts daily Flower Quest plays on this browser, so the daily limit is fair. It holds a random ID only.', lasts: '30 days', type: 'Essential' },
   { name: 'craftoo-gift-extras', kind: 'Browser storage', purpose: 'Remembers the gift extras you ticked and the links to photos you uploaded, while the items are in your cart.', lasts: 'Until the item leaves your cart or you sign out', type: 'Essential' },
   { name: 'craftoo:last-order, flowerQuestClaim', kind: 'Session storage', purpose: 'Shows your order confirmation after checkout, and keeps a game reward ready to claim after you sign in.', lasts: 'Until you close the tab', type: 'Essential' },
-  { name: 'craftoo-cookie-consent', kind: 'Browser storage', purpose: 'Remembers your cookie choice.', lasts: 'Until you clear it', type: 'Essential' },
+  { name: 'craftoo-cookie-consent-v2', kind: 'Browser storage', purpose: 'Remembers your cookie choice.', lasts: 'Until you clear it', type: 'Essential' },
   { name: 'Vercel Analytics', kind: 'No cookies', purpose: 'Counts page visits anonymously so we can improve the store. It doesn’t identify you or follow you to other sites.', lasts: '—', type: 'Optional' },
+  { name: 'Google Analytics (via Google Tag Manager)', kind: 'Analytics cookies', purpose: 'Measures visits and interactions to help us understand how the store is used.', lasts: 'Varies by Google Analytics settings', type: 'Optional' },
 ]
 
 export default async function PrivacyPolicy() {
@@ -42,7 +43,7 @@ export default async function PrivacyPolicy() {
               {bullet('Photos you upload', 'the photos you add for the “Your photo” gift extra, used only to make your order.')}
               {bullet('Flower Quest', 'your game scores, daily play counts and any coupon you claim. The leaderboard shows a nickname, not your name.')}
               {bullet('Messages', 'what you send us on WhatsApp, by phone or by email.')}
-              {bullet('Usage', 'anonymous page-visit counts, only if you accept analytics.')}
+              {bullet('Usage', 'page views and interactions collected by optional analytics tools, only if you accept analytics.')}
             </ul>
           ),
         },
@@ -56,7 +57,7 @@ export default async function PrivacyPolicy() {
                 'To fill in checkout for you next time',
                 'To run Flower Quest fairly and issue coupons',
                 'To keep the website secure and prevent misuse',
-                'To improve the store, using anonymous visit counts if you allow them',
+                'To improve the store, using analytics data if you allow it',
                 'To meet our legal and accounting duties',
               ].map(t => (
                 <li key={t} className="flex gap-3"><span className="text-rich-gold shrink-0">—</span><span>{t}</span></li>
@@ -76,6 +77,7 @@ export default async function PrivacyPolicy() {
               <ul className="space-y-2 ml-4">
                 {bullet('Supabase', 'hosts our database and handles sign-in.')}
                 {bullet('Vercel', 'hosts the website and, if you allow it, counts visits anonymously.')}
+                {bullet('Google', 'provides optional analytics tags through our Google Tag Manager container.')}
                 {bullet('Our file storage server', 'stores product images and the photos you upload.')}
                 {bullet('WhatsApp (Meta)', 'carries the messages you send us. WhatsApp’s own privacy policy applies to those chats.')}
                 {bullet('Delivery partners', 'receive your name, phone number and address to deliver your order.')}
@@ -91,8 +93,8 @@ export default async function PrivacyPolicy() {
             <div className="space-y-4">
               <p>
                 We use a small number of cookies and browser storage items. Most are essential: the site can’t keep you signed in, keep your cart or run
-                Flower Quest without them. Analytics is optional and is switched on only if you choose “Accept all”. We don’t use advertising or
-                cross-site tracking cookies.
+                Flower Quest without them. Analytics is optional and is switched on only if you choose “Accept all”.
+                Google Analytics may use analytics cookies; their duration depends on its settings.
               </p>
               <div className="overflow-x-auto border border-[#e9e1ed] bg-white">
                 <table className="w-full min-w-[560px] text-left text-xs">
