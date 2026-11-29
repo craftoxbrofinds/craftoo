@@ -359,7 +359,7 @@ export default function AdminOrderDetail() {
               {hasShippingCharge
                 ? <span className="text-[#1A1A1A]">See charges below</span>
                 : hasFreeShipping(subtotal)
-                  ? <span className="text-[#1A1A1A]">Free</span>
+                  ? <span className="text-[#1A1A1A]">₹0</span>
                   : <span className="text-right font-semibold text-[#B45309]">Add a delivery charge below</span>}
             </div>
             <div className="flex justify-between border-t border-[#E8E0D5] pt-1.5">

@@ -50,7 +50,10 @@ export async function generateMetadata(): Promise<Metadata> {
   ])
 
   const title = seo.title || brand.name || 'Craftoo'
-  const description = seo.description || 'Free shipping on orders of ₹1,000 and above, and easy returns.'
+  const configuredDescription = seo.description
+  const description = /free[\s-]+shipping/i.test(configuredDescription)
+    ? 'Handcrafted gifts and easy returns.'
+    : configuredDescription || 'Handcrafted gifts and easy returns.'
   const siteUrl = resolveSiteUrl(brand.site_url)
   // There is no /favicon.ico, so fall back to the round Craftoo logo when settings don't set one.
   const favicon = brand.favicon_url || '/images/logo/craftoo-logo-round-256.png'

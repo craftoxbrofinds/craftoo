@@ -120,7 +120,7 @@ to upload. To have it working live:
 - **Contact**: phone / WhatsApp `+91 91489 97472` (already set). Add **email, address and
   hours**; they appear on Contact Us, in the footer, in the policies and on PDF bills.
 - **SEO**: title and description for search results and link previews.
-- **Announcement bar**: update any old "Free shipping above ₹599" message to **₹1,000**.
+- **Announcement bar**: make sure messages reflect current offers and store policies.
 
 Customer WhatsApp orders go to the number in `lib/whatsapp-order.ts` (`WHATSAPP_NUMBER`,
 currently `919148997472`). Change it there if the order number ever changes.

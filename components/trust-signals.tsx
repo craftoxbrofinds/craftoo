@@ -7,8 +7,8 @@ import { useRef } from 'react'
 const signals = [
   {
     Icon: Truck,
-    label: 'Free Shipping',
-    description: 'On orders of ₹1,000 and above',
+    label: 'Delivery Updates',
+    description: 'Tracking details after dispatch',
   },
   {
     Icon: Lock,

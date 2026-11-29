@@ -18,7 +18,7 @@ const POLICY_LINKS = [
 ]
 
 const TRUST = [
-  { icon: '✦', label: 'Free Shipping' },
+  { icon: '✦', label: 'Delivery Updates' },
   { icon: '✦', label: 'Cash on Delivery' },
   { icon: '✦', label: '7-Day Returns' },
   { icon: '✦', label: 'Handmade With Care' },
@@ -334,7 +334,7 @@ export function Footer() {
           {/* <div className="border-t border-[#dccff0] mt-12 pt-8">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
               {[
-                { label: 'Free Shipping', sub: 'On orders of ₹1,000 and above' },
+                { label: 'Delivery Updates', sub: 'Tracking details after dispatch' },
                 { label: 'Cash on Delivery', sub: 'Pay when you receive' },
                 { label: '7-Day Returns', sub: 'Hassle-free process' },
                 { label: 'Handmade With Care', sub: 'Thoughtfully crafted gifts' },

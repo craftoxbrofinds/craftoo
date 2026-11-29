@@ -37,7 +37,7 @@ export default function ShippingPolicy() {
         },
         {
           heading: 'Shipping Charges',
-          body: 'We offer free shipping across India on orders of ₹1,000 and above (product total before any coupon). For smaller orders, the delivery charge is added to the final bill we send you on WhatsApp before you pay.',
+          body: 'Any applicable delivery charge is included in the final bill we send you on WhatsApp before payment.',
         },
         {
           heading: 'Order Tracking',

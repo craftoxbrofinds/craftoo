@@ -279,7 +279,7 @@ export async function buildBillPdf(bill: BillData): Promise<Uint8Array> {
     totalLine(label, `+ ${money(Number(charge.amount))}`)
   }
   if (!bill.charges.some(c => c.kind === 'shipping') && bill.freeShipping) {
-    totalLine('Delivery', 'Free', { color: GREEN })
+    totalLine('Delivery', '₹0', { color: GREEN })
   }
 
   ensureSpace(48)

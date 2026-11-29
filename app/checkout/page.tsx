@@ -13,7 +13,7 @@ import { COUPON_CODE_PATTERN, normalizeCouponCode, type CouponQuote } from '@/li
 import { describeGiftExtras, useGiftExtras } from '@/store/gift-extras'
 import { CUSTOMIZATION_CALL_NOTE, giftExtraKeys } from '@/lib/gift-extras'
 import { GiftPhotoUploader } from '@/components/gift-photo-uploader'
-import { FREE_SHIPPING_THRESHOLD, amountToFreeShipping, hasFreeShipping } from '@/lib/shipping'
+import { hasFreeShipping } from '@/lib/shipping'
 import { LAST_ORDER_KEY, WHATSAPP_NUMBER, type LastOrder, type OrderConflict, type PlacedOrder } from '@/lib/whatsapp-order'
 
 type CouponCheck =
@@ -117,10 +117,6 @@ export default function CheckoutPage() {
   const subtotal = appliedCoupon ? appliedCoupon.subtotal : total
   const discount = appliedCoupon ? appliedCoupon.discountAmount : 0
   const payable = appliedCoupon ? appliedCoupon.total : total
-  // Free shipping is judged on the product subtotal before any coupon.
-  const freeShipping = hasFreeShipping(subtotal)
-  const toFreeShipping = amountToFreeShipping(subtotal)
-
   /** Asks the server whether the code is valid for this shopper's cart, and what it takes off. */
   const checkCoupon = async (rawCode: string): Promise<CouponCheck> => {
     const code = normalizeCouponCode(rawCode)
@@ -192,9 +188,9 @@ export default function CheckoutPage() {
         ...(photos.length > 0 ? [`   Photos added: ${photos.length} (uploaded on the website)`] : []),
       ]
     })
-    const shipsFree = hasFreeShipping(placed.subtotal)
-    const delivery = shipsFree
-      ? `Delivery: Free (orders of ${rupees(FREE_SHIPPING_THRESHOLD)} and above)`
+    const hasNoDeliveryCharge = hasFreeShipping(placed.subtotal)
+    const delivery = hasNoDeliveryCharge
+      ? 'Delivery: ₹0'
       : 'Delivery: please add the delivery charge to my final bill'
     const extrasNote = hasGiftExtras ? ' and gift extras' : ''
     return [
@@ -500,14 +496,9 @@ export default function CheckoutPage() {
       <div className="flex justify-between gap-3">
         <span>Shipping</span>
         {shownFreeShipping
-          ? <span className="text-deep-gold font-semibold">Free</span>
+          ? <span className="text-deep-gold font-semibold">₹0</span>
           : <span className="text-right text-warm-black">Added to your final bill</span>}
       </div>
-      {!shownFreeShipping && step === 2 && (
-        <p className="text-[10px] leading-4 text-deep-gold">
-          Add {rupees(amountToFreeShipping(shownSubtotal))} more for free shipping (orders of {rupees(FREE_SHIPPING_THRESHOLD)} and above).
-        </p>
-      )}
       {hasGiftExtras && (
         <div className="flex justify-between gap-3"><span>Gift extras</span><span className="text-right">Confirmed by phone</span></div>
       )}

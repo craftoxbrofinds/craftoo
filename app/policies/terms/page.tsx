@@ -1,6 +1,5 @@
 import { PolicyLayout } from '@/components/policy-layout'
 import { getSiteSettingServer } from '@/lib/site-settings'
-import { FREE_SHIPPING_THRESHOLD } from '@/lib/shipping'
 import { MAX_GIFT_PHOTOS } from '@/lib/gift-extras'
 
 export const metadata = { title: 'Terms & Conditions — Craftoo' }
@@ -16,8 +15,6 @@ const listItem = (text: string, mark = '—', markCls = 'text-rich-gold') => (
 export default async function TermsAndConditions() {
   const contact = await getSiteSettingServer('contact')
   const reachUs = contact.email ? `email us at ${contact.email} or message us on WhatsApp` : 'message us on WhatsApp'
-  const threshold = `₹${FREE_SHIPPING_THRESHOLD.toLocaleString('en-IN')}`
-
   return (
     <PolicyLayout
       badge="Policies"
@@ -52,7 +49,7 @@ export default async function TermsAndConditions() {
         },
         {
           heading: 'Delivery',
-          body: `Delivery is free on orders of ${threshold} and above, based on the product total before any coupon. For smaller orders, the delivery charge is added to your final bill. See our Shipping Policy for delivery times.`,
+          body: 'Any applicable delivery charge is added to your final bill. See our Shipping Policy for delivery times.',
         },
         {
           heading: 'Customization and your photos',

@@ -186,7 +186,7 @@ export default function CustomerOrderDetail() {
                   <div className="flex justify-between gap-3">
                     <span>Delivery</span>
                     {hasFreeShipping(subtotal)
-                      ? <span className="font-semibold text-deep-gold">Free</span>
+                      ? <span className="font-semibold text-deep-gold">₹0</span>
                       : <span className="text-right text-warm-black">Added to your final bill</span>}
                   </div>
                 )}

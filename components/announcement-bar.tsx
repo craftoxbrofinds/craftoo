@@ -3,7 +3,7 @@
 import { useSiteSettings } from '@/hooks/use-site-settings'
 
 const FALLBACK_MESSAGES = [
-  '✦ FREE SHIPPING on Orders of ₹1,000 and Above',
+  '✦ Handcrafted Gifts for Every Occasion',
   '✦ 20% OFF on Your First Order · Use: FIRST20',
   '✦ Easy 7-Day Returns — No Questions Asked',
   '✦ New Collection Arrived — Shop Now',
@@ -15,7 +15,8 @@ export function AnnouncementBar() {
 
   if (!enabled) return null
 
-  const display = messages.length > 0 ? messages : FALLBACK_MESSAGES
+  const configuredMessages = messages.filter(message => !/free[\s-]+shipping/i.test(message))
+  const display = configuredMessages.length > 0 ? configuredMessages : FALLBACK_MESSAGES
   const repeated = [...display, ...display]
 
   return (

@@ -510,7 +510,7 @@ export default function SettingsPage() {
                 label="Meta Description"
                 value={seo.description}
                 onChange={e => setSeo(p => ({ ...p, description: e.target.value }))}
-                placeholder="Free shipping on orders of ₹1,000 and above. Easy 7-day returns. Shop handcrafted jewelry."
+                placeholder="Handcrafted gifts and easy 7-day returns."
                 rows={3}
               />
               <Input

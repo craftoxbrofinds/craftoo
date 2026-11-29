@@ -163,14 +163,14 @@ INSERT INTO public.site_settings (key, value) VALUES
   ('announcement', '{
     "enabled":  true,
     "messages": [
-      "✦ Free Shipping on Orders of ₹1,000 and Above",
+      "✦ Handcrafted Gifts for Every Occasion",
       "✦ Easy 7-Day Returns — No Questions Asked",
       "✦ Secure Payments · UPI · Cards · Wallets"
     ]
   }'),
   ('seo', '{
     "title":       "Craftoo",
-    "description": "Shop online — free shipping and easy returns.",
+    "description": "Shop handcrafted gifts and enjoy easy returns.",
     "og_image":    ""
   }'),
   ('hero', '{

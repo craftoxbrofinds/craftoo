@@ -3,7 +3,7 @@
 import { useCartStore } from '@/store/cart'
 import { X, Minus, Plus, ShoppingBag, ArrowRight, Trash2, Check } from 'lucide-react'
 import { GIFT_EXTRAS, useGiftExtras } from '@/store/gift-extras'
-import { amountToFreeShipping, hasFreeShipping } from '@/lib/shipping'
+import { hasFreeShipping } from '@/lib/shipping'
 import { CUSTOMIZATION_CALL_NOTE } from '@/lib/gift-extras'
 import { GiftPhotoUploader } from '@/components/gift-photo-uploader'
 import { supabase } from '@/lib/supabase'
@@ -363,16 +363,11 @@ export function CartDrawer() {
                     Shipping
                   </span>
                   {hasFreeShipping(total) ? (
-                    <span className="font-syndicatgrotesk text-[11px] text-deep-gold font-semibold">Free</span>
+                    <span className="font-syndicatgrotesk text-[11px] text-deep-gold font-semibold">₹0</span>
                   ) : (
                     <span className="font-syndicatgrotesk text-[11px] text-warm-black">Added to final bill</span>
                   )}
                 </div>
-                {!hasFreeShipping(total) && (
-                  <p className="font-syndicatgrotesk text-[10px] leading-4 text-deep-gold">
-                    Add ₹{amountToFreeShipping(total).toLocaleString('en-IN')} more for free shipping.
-                  </p>
-                )}
                 <div className="pt-2 border-t border-gray-200 flex justify-between items-center">
                   <span className="font-brandon text-sm font-black uppercase tracking-wide text-warm-black">
                     {hasFreeShipping(total) ? 'Total' : 'Total (before delivery)'}
