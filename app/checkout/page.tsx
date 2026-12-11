@@ -13,7 +13,11 @@ import { COUPON_CODE_PATTERN, normalizeCouponCode, type CouponQuote } from '@/li
 import { describeGiftExtras, useGiftExtras } from '@/store/gift-extras'
 import { CUSTOMIZATION_CALL_NOTE, giftExtraKeys } from '@/lib/gift-extras'
 import { GiftPhotoUploader } from '@/components/gift-photo-uploader'
-import { hasFreeShipping } from '@/lib/shipping'
+import {
+  getDeliveryCharge,
+  hasFreeShipping,
+  amountToFreeShipping,
+} from '@/lib/shipping'
 import { LAST_ORDER_KEY, WHATSAPP_NUMBER, type LastOrder, type OrderConflict, type PlacedOrder } from '@/lib/whatsapp-order'
 
 type CouponCheck =
@@ -114,9 +118,24 @@ export default function CheckoutPage() {
   const itemCount = items.reduce((a, i) => a + i.quantity, 0)
   const cartSignature = items.map(item => `${item.id}:${item.quantity}:${item.product.price}`).join('|')
   // Once a coupon is applied, the server's figures (from the saved cart) are the ones we show.
-  const subtotal = appliedCoupon ? appliedCoupon.subtotal : total
-  const discount = appliedCoupon ? appliedCoupon.discountAmount : 0
-  const payable = appliedCoupon ? appliedCoupon.total : total
+const subtotal = appliedCoupon
+  ? appliedCoupon.subtotal
+  : total
+
+const discount = appliedCoupon
+  ? appliedCoupon.discountAmount
+  : 0
+
+// Product subtotal after coupon discount
+const productTotal = appliedCoupon
+  ? appliedCoupon.total
+  : total
+
+// Calculate delivery charge
+const deliveryCharge = getDeliveryCharge(productTotal)
+
+// Final payable amount
+const payable = productTotal + deliveryCharge
   /** Asks the server whether the code is valid for this shopper's cart, and what it takes off. */
   const checkCoupon = async (rawCode: string): Promise<CouponCheck> => {
     const code = normalizeCouponCode(rawCode)
@@ -437,14 +456,33 @@ export default function CheckoutPage() {
   }
 
   const reviewCoupon = review?.coupon ?? null
-  const reviewSubtotal = reviewCoupon ? reviewCoupon.subtotal : total
-  const reviewTotal = reviewCoupon ? reviewCoupon.total : total
+
+  const reviewSubtotal = reviewCoupon
+    ? reviewCoupon.subtotal
+    : total
+
+  const reviewProductTotal = reviewCoupon
+    ? reviewCoupon.total
+    : total
+
+  const reviewDeliveryCharge = getDeliveryCharge(reviewProductTotal)
+
+  const reviewTotal = reviewProductTotal + reviewDeliveryCharge
   // Totals in the sidebar: the review's snapshot on step 3, the live cart before that.
   const shownSubtotal = step === 3 ? reviewSubtotal : subtotal
   const shownCoupon = step === 3 ? reviewCoupon : appliedCoupon
-  const shownTotal = step === 3 ? reviewTotal : payable
-  const shownFreeShipping = hasFreeShipping(shownSubtotal)
-  const estimated = Boolean(shownCoupon) || hasGiftExtras || !shownFreeShipping
+
+  const shownProductTotal = step === 3
+    ? reviewProductTotal
+    : productTotal
+
+  const shownDeliveryCharge = getDeliveryCharge(shownProductTotal)
+
+  const shownTotal = shownProductTotal + shownDeliveryCharge
+
+  const shownFreeShipping = shownDeliveryCharge === 0
+
+  const estimated = Boolean(shownCoupon) || hasGiftExtras
 
   const STEPS = [
     { n: 1 as const, label: 'Delivery address' },
@@ -493,12 +531,27 @@ export default function CheckoutPage() {
           <span className="shrink-0 font-semibold">−{rupees(shownCoupon.discountAmount)}</span>
         </div>
       )}
+   
       <div className="flex justify-between gap-3">
-        <span>Shipping</span>
-        {shownFreeShipping
-          ? <span className="text-deep-gold font-semibold">₹0</span>
-          : <span className="text-right text-warm-black">Added to your final bill</span>}
+        <span>Delivery charges</span>
+
+        {shownFreeShipping ? (
+          <span className="font-semibold text-green-700">
+            FREE
+          </span>
+        ) : (
+          <span className="text-warm-black">
+            {rupees(shownDeliveryCharge)}
+          </span>
+        )}
       </div>
+
+      {shownDeliveryCharge > 0 && (
+        <p className="text-[10px] text-green-700">
+          Add {rupees(amountToFreeShipping(shownProductTotal))}
+          more to get FREE delivery!
+        </p>
+      )}
       {hasGiftExtras && (
         <div className="flex justify-between gap-3"><span>Gift extras</span><span className="text-right">Confirmed by phone</span></div>
       )}
