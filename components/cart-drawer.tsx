@@ -53,20 +53,30 @@ export function CartDrawer() {
 
         const email = session.user.email ?? ''
         const metadataName = session.user.user_metadata?.full_name
-        setUserName(
+
+        // Use Supabase auth metadata as the default greeting.
+        const fallbackName =
           typeof metadataName === 'string' && metadataName.trim()
             ? metadataName.trim()
-            : email.split('@')[0] || 'there',
-        )
+            : email.split('@')[0] || 'there'
 
+        setUserName(fallbackName)
+
+        // Profile name is optional. If unavailable, keep the fallback.
         const { data: profile, error: profileError } = await supabase
           .from('users')
           .select('name')
           .eq('id', session.user.id)
           .maybeSingle()
+
         if (profileError) {
-          console.error('Could not load cart greeting name', profileError)
-          return
+          console.warn('Could not load profile greeting name:', profileError.message)
+        } else if (active) {
+          const profileName = profile?.name?.trim()
+
+          if (profileName && profileName.toLowerCase() !== email.toLowerCase()) {
+            setUserName(profileName)
+          }
         }
         if (!active) return
 
