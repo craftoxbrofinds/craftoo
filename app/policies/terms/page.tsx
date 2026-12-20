@@ -1,6 +1,7 @@
 import { PolicyLayout } from '@/components/policy-layout'
 import { getSiteSettingServer } from '@/lib/site-settings'
 import { MAX_GIFT_PHOTOS } from '@/lib/gift-extras'
+import { LEGAL_NAME } from '@/lib/business'
 
 export const metadata = { title: 'Terms & Conditions — Craftoo' }
 export const revalidate = 300
@@ -20,7 +21,7 @@ export default async function TermsAndConditions() {
       badge="Policies"
       title="Terms & Conditions"
       lastUpdated="November 2026"
-      intro="These terms apply when you use the Craftoo website, create an account, play Flower Quest or place an order with us. By doing any of these, you agree to them. Please read them carefully."
+      intro={`These terms apply when you use the Craftoo website (operated by ${LEGAL_NAME}), create an account, play Flower Quest or place an order with us. By doing any of these, you agree to them. Please read them carefully.`}
       sections={[
         {
           heading: 'Who can order',

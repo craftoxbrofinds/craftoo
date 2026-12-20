@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { categoryService } from '@/services/category.service'
 import { useSiteSettings } from '@/hooks/use-site-settings'
 import { openCookieSettings } from '@/lib/cookie-consent'
+import { LEGAL_NAME } from '@/lib/business'
 
 const POLICY_LINKS = [
   { label: 'Shipping',   href: '/policies/shipping' },
@@ -184,8 +185,10 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="px-6 py-5 flex items-center justify-between">
-          <p className="font-syndicatgrotesk text-[8px] text-[#7d7484] tracking-wider">
+          <p className="font-syndicatgrotesk text-[9px] text-[#7d7484] tracking-wider leading-relaxed">
             © {new Date().getFullYear()} {storeName}
+            <br />
+            Operated by {LEGAL_NAME}
           </p>
           {/* Temporarily hidden: payment-method labels. */}
           {/* <div className="flex gap-3">
@@ -321,7 +324,7 @@ export function Footer() {
 
           <div className="mt-12 pt-6 border-t border-[#dccff0] flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="font-syndicatgrotesk text-[10px] tracking-wider text-[#7d7484]">
-              © {new Date().getFullYear()} {storeName} · Handmade with care
+              © {new Date().getFullYear()} {storeName} · Operated by {LEGAL_NAME} · Handmade with care
             </p>
             <div className="flex flex-wrap items-center gap-4 font-syndicatgrotesk text-[10px] tracking-wider text-[#7d7484]">
               <Link href="/policies/privacy" className="hover:text-[#7565a5]">Privacy Policy</Link>

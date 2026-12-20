@@ -1,6 +1,7 @@
 import { PolicyLayout } from '@/components/policy-layout'
 import { getSiteSettingServer } from '@/lib/site-settings'
 import { CookieSettingsButton } from '@/components/cookie-settings-button'
+import { LEGAL_NAME } from '@/lib/business'
 
 export const metadata = { title: 'Privacy Policy — Craftoo' }
 export const revalidate = 300
@@ -31,7 +32,7 @@ export default async function PrivacyPolicy() {
       badge="Policies"
       title="Privacy Policy"
       lastUpdated="November 2026"
-      intro="Craftoo (“we”, “us”) cares about your privacy. This policy explains what personal data we collect when you use our website, place an order or play Flower Quest, why we collect it, who we share it with, and the choices you have."
+      intro={`Craftoo, operated by ${LEGAL_NAME} (“we”, “us”), cares about your privacy. This policy explains what personal data we collect when you use our website, place an order or play Flower Quest, why we collect it, who we share it with, and the choices you have.`}
       sections={[
         {
           heading: 'What we collect',
